@@ -6,7 +6,7 @@ export type PricingPackageId =
   | "premium"
   | "starter"
   | "growth"
-  | "pro"
+  | "premium-monthly"
   | "custom";
 
 export type PricingPackage = {
@@ -17,18 +17,12 @@ export type PricingPackage = {
   priceValue: number;
   pricePrefix?: string;
   priceSuffix?: string;
+  format: string;
   idealFor: string;
   features: string[];
   ctaLabel: string;
   recommended?: boolean;
   serviceHint: string;
-};
-
-export type PricingAddOn = {
-  id: string;
-  name: string;
-  priceLabel: string;
-  note?: string;
 };
 
 export type PricingFaq = {
@@ -53,17 +47,18 @@ export const oneOffPackages: PricingPackage[] = [
     id: "essential",
     model: "one-off",
     name: "Essential",
-    priceLabel: "From £70",
-    priceValue: 70,
+    priceLabel: "From £150",
+    priceValue: 150,
     pricePrefix: "From",
     priceSuffix: "",
-    idealFor: "Ideal for smaller events and individual shoots.",
+    format: "Photography only.",
+    idealFor:
+      "Ideal for smaller events, professional headshots and individual shoots.",
     features: [
       "Up to 2 hours of coverage",
-      "Professional photography",
-      "20+ edited photographs",
+      "30-40 professionally edited photographs",
+      "Private online gallery",
       "High-resolution digital delivery",
-      "Private online delivery",
     ],
     ctaLabel: "Enquire now",
     serviceHint: "Photography",
@@ -72,18 +67,19 @@ export const oneOffPackages: PricingPackage[] = [
     id: "professional",
     model: "one-off",
     name: "Professional",
-    priceLabel: "From £150",
-    priceValue: 150,
+    priceLabel: "From £350",
+    priceValue: 350,
     pricePrefix: "From",
     priceSuffix: "",
-    idealFor: "Ideal for events, organisations and businesses.",
+    format: "Photography and videography.",
+    idealFor:
+      "Ideal for networking events, workshops, business events and community gatherings.",
     features: [
       "Up to 4 hours of coverage",
-      "Photography and videography",
-      "40+ edited photographs",
-      "One edited short-form highlight video",
+      "60-80 professionally edited photographs",
+      "One 60-second highlight film",
+      "Private online gallery",
       "High-resolution digital delivery",
-      "Private online delivery",
     ],
     ctaLabel: "Enquire now",
     recommended: true,
@@ -93,18 +89,19 @@ export const oneOffPackages: PricingPackage[] = [
     id: "premium",
     model: "one-off",
     name: "Premium",
-    priceLabel: "From £300",
-    priceValue: 300,
+    priceLabel: "From £600",
+    priceValue: 600,
     pricePrefix: "From",
     priceSuffix: "",
-    idealFor: "Ideal for larger events and comprehensive content coverage.",
+    format: "Full-day photography and videography coverage.",
+    idealFor:
+      "Ideal for conferences, corporate events and larger gatherings.",
     features: [
       "Up to 8 hours of coverage",
-      "Photography and videography",
-      "80+ edited photographs",
-      "Two edited short-form highlight videos",
+      "120+ professionally edited photographs",
+      "Two 60-second highlight reels",
+      "Private online gallery",
       "High-resolution digital delivery",
-      "Private online delivery",
     ],
     ctaLabel: "Enquire now",
     serviceHint: "Multiple services",
@@ -116,17 +113,18 @@ export const monthlyPackages: PricingPackage[] = [
     id: "starter",
     model: "monthly",
     name: "Starter",
-    priceLabel: "£200/month",
-    priceValue: 200,
+    priceLabel: "£300/month",
+    priceValue: 300,
     pricePrefix: "",
     priceSuffix: "/month",
-    idealFor: "A steady monthly presence without overcommitting.",
+    format: "Consistent monthly photography and social content.",
+    idealFor: "A reliable monthly presence for growing brands and organisations.",
     features: [
-      "One monthly shoot",
-      "Up to 2 hours of filming and photography",
-      "20 edited photographs",
+      "One shoot per month",
+      "2 total shooting hours",
+      "20 professionally edited photographs",
       "Two edited social media reels",
-      "Monthly digital delivery",
+      "Digital content delivery",
     ],
     ctaLabel: "Discuss your plan",
     serviceHint: "Social media content",
@@ -135,40 +133,43 @@ export const monthlyPackages: PricingPackage[] = [
     id: "growth",
     model: "monthly",
     name: "Growth",
-    priceLabel: "£350/month",
-    priceValue: 350,
+    priceLabel: "£500/month",
+    priceValue: 500,
     pricePrefix: "",
     priceSuffix: "/month",
-    idealFor: "Regular content with room to plan and grow.",
+    format: "Regular shoots with planning support.",
+    idealFor:
+      "Businesses that need a steady cadence of professional photography and short-form video.",
     features: [
-      "Two monthly shoots",
-      "Up to 4 total shooting hours",
-      "40 edited photographs",
+      "Two shoots per month",
+      "4 total shooting hours",
+      "40 professionally edited photographs",
       "Four edited social media reels",
       "Content planning",
-      "Monthly digital delivery",
+      "Digital content delivery",
     ],
     ctaLabel: "Discuss your plan",
     recommended: true,
     serviceHint: "Social media content",
   },
   {
-    id: "pro",
+    id: "premium-monthly",
     model: "monthly",
-    name: "Pro",
-    priceLabel: "£550/month",
-    priceValue: 550,
+    name: "Premium",
+    priceLabel: "£850/month",
+    priceValue: 850,
     pricePrefix: "",
     priceSuffix: "/month",
-    idealFor: "Higher volume coverage for ambitious content calendars.",
+    format: "Higher-volume coverage for ambitious content calendars.",
+    idealFor:
+      "Organisations that need frequent shoots and a fuller set of social-ready deliverables.",
     features: [
-      "Four monthly shoots",
-      "Up to 8 total shooting hours",
-      "80 edited photographs",
+      "Four shoots per month",
+      "8 total shooting hours",
+      "80 professionally edited photographs",
       "Eight edited social media reels",
       "Content planning",
-      "Priority scheduling, subject to availability",
-      "Monthly digital delivery",
+      "Digital content delivery",
     ],
     ctaLabel: "Discuss your plan",
     serviceHint: "Social media content",
@@ -180,52 +181,18 @@ export const allPackages: PricingPackage[] = [
   ...monthlyPackages,
 ];
 
-export const pricingAddOns: PricingAddOn[] = [
-  {
-    id: "extra-hour",
-    name: "Additional shooting hour",
-    priceLabel: "£35",
-  },
-  {
-    id: "extra-reel",
-    name: "Additional edited reel",
-    priceLabel: "£40",
-  },
-  {
-    id: "priority-delivery",
-    name: "48-hour priority delivery",
-    priceLabel: "£30",
-    note: "Subject to availability",
-  },
-  {
-    id: "promo-video",
-    name: "Longer promotional video",
-    priceLabel: "From £100",
-  },
-  {
-    id: "travel",
-    name: "Travel outside the local area",
-    priceLabel: "Custom quote",
-  },
-  {
-    id: "bespoke",
-    name: "Bespoke photography and videography projects",
-    priceLabel: "Custom quote",
-  },
-];
-
 export const pricingFaqs: PricingFaq[] = [
   {
     id: "booking",
     question: "How do I book a shoot?",
     answer:
-      "Start with an enquiry through the contact form and include your preferred package, date and location. I’ll confirm availability and the next steps personally — submitting an enquiry does not confirm a booking.",
+      "Start with an enquiry through the contact form and include your preferred package, date and location. I will confirm availability and the next steps personally. Submitting an enquiry does not confirm a booking.",
   },
   {
     id: "included",
     question: "What is included in the price?",
     answer:
-      "Each package lists the coverage time, deliverables and delivery method included. Any extras such as additional hours, reels or travel can be discussed as add-ons during the enquiry process.",
+      "Each package lists the coverage time, deliverables and delivery method included. Final pricing depends on location, project requirements and any additional services discussed during enquiry.",
   },
   {
     id: "customise",
@@ -237,41 +204,49 @@ export const pricingFaqs: PricingFaq[] = [
     id: "together",
     question: "Do you offer photography and videography together?",
     answer:
-      "Yes. Combined packages are covered by one creative professional alternating between photography and videography. If you need simultaneous full coverage in both formats, ask for a custom quote.",
+      "Yes. Combined packages involve alternating between photography and videography. If you need simultaneous dedicated coverage in both formats, ask for a bespoke quote.",
   },
   {
     id: "delivery",
     question: "How long does editing and delivery take?",
     answer:
-      "Turnaround depends on the package scope, shoot complexity and current schedule. Delivery timing is confirmed during the enquiry process so expectations stay clear before anything is booked.",
+      "Turnaround depends on the package scope, shoot complexity and current schedule. Delivery arrangements are confirmed during the booking process so expectations stay clear before anything is booked.",
   },
   {
     id: "travel",
     question: "Do you travel outside the local area?",
     answer:
-      "Travel outside the local area is available by arrangement and quoted separately. Include the location in your enquiry and I’ll confirm what’s possible.",
+      "Travel outside the local area is available by arrangement and quoted as part of your enquiry. Include the location and I will confirm what is possible.",
   },
   {
     id: "monthly",
     question: "How do monthly content packages work?",
     answer:
-      "Monthly plans are agreed individually around shoot frequency, deliverables and scheduling. Details such as start dates and ongoing arrangements are confirmed during the enquiry process — there is no instant checkout.",
+      "Monthly plans are agreed individually around shoot frequency, deliverables and scheduling. Details such as start dates and ongoing arrangements are confirmed during the enquiry process. There is no instant checkout or automatic subscription.",
   },
   {
     id: "extras",
-    question: "Can I purchase additional photographs or videos?",
+    question: "Can I request additional photographs or videos?",
     answer:
-      "Yes. Additional edited photographs, reels and longer films can be added where needed. Pricing for extras is confirmed as part of your enquiry so everything stays transparent.",
+      "Yes. Additional edited photographs, reels or longer films can be discussed where needed. Any extras are confirmed as part of your enquiry so everything stays transparent.",
   },
 ];
 
-export const coverageNote =
-  "Combined photography and videography coverage is provided by one creative professional alternating between both formats. Simultaneous full coverage in both formats requires a custom quote.";
+export const pricingDisclaimer = [
+  "Final pricing depends on location, project requirements and additional services.",
+  "Photography and videography packages involve alternating between both formats.",
+  "Simultaneous dedicated photography and videography coverage requires a bespoke quote.",
+  "Delivery arrangements are confirmed during the booking process.",
+] as const;
+
+export const monthlyConfirmationNote =
+  "Monthly plans are confirmed manually after enquiry. There is no instant checkout or automatic subscription.";
 
 export function getPackageById(id: string | null | undefined) {
-  if (!id) return undefined;
-  if (id === "custom") return undefined;
-  return allPackages.find((item) => item.id === id);
+  if (!id || id === "custom") return undefined;
+  // Legacy monthly "pro" id from earlier pricing
+  const resolvedId = id === "pro" ? "premium-monthly" : id;
+  return allPackages.find((item) => item.id === resolvedId);
 }
 
 export function buildEnquiryHref(options: {
@@ -289,7 +264,8 @@ export function buildEnquiryHref(options: {
 export function formatPackageSummary(pkg: PricingPackage) {
   return {
     packageName: pkg.name,
-    pricingModel: pkg.model === "monthly" ? "Monthly content" : "One-off project",
+    pricingModel:
+      pkg.model === "monthly" ? "Monthly content" : "One-off project",
     priceLabel: pkg.priceLabel,
     service: pkg.serviceHint,
   };

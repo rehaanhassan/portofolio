@@ -57,7 +57,11 @@ export function Pricing() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <PricingPackages model={model} headingId="home-packages-heading" />
+          <PricingPackages
+            model={model}
+            headingId="home-packages-heading"
+            showCustomCallout
+          />
         </Reveal>
       </div>
     </section>

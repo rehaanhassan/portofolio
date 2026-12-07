@@ -41,16 +41,17 @@ export function PricingCustomCTA() {
       <div className="container-wide relative section-pad py-28 md:py-36">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="eyebrow text-white/55">Custom projects</p>
+            <p className="eyebrow text-white/55">Custom packages</p>
             <h2
               id="custom-pricing-heading"
               className="display-md mt-5 text-white"
             >
-              Every project is different.
+              Not every project fits a package.
             </h2>
             <p className="mt-5 max-w-xl text-base text-white/72 md:text-lg">
-              Need something beyond the packages above? Let&apos;s build a
-              photography and videography package around your vision.
+              Whether you need bespoke event coverage, promotional videos or a
+              tailored content strategy, we&apos;ll create a package around your
+              requirements.
             </p>
             <Button
               href={buildEnquiryHref({ packageId: "custom", model: "custom" })}

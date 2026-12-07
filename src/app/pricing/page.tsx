@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { PricingAddOns } from "@/components/pricing/PricingAddOns";
 import { PricingCustomCTA } from "@/components/pricing/PricingCustomCTA";
 import { PricingExperience } from "@/components/pricing/PricingExperience";
 import { PricingFAQ } from "@/components/pricing/PricingFAQ";
-import { allPackages, pricingAddOns } from "@/data/pricing";
+import { allPackages } from "@/data/pricing";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services & Pricing",
   description:
-    "Clear photography and videography packages for one-off projects and monthly content — from essential shoots to ongoing brand storytelling.",
+    "Clear photography and videography packages for one-off projects and monthly content, from essential shoots to ongoing brand storytelling.",
   alternates: {
     canonical: "/pricing",
   },
@@ -24,8 +23,8 @@ export const metadata: Metadata = {
 function PricingJsonLd() {
   const offers = allPackages.map((pkg) => ({
     "@type": "Offer",
-    name: `${pkg.name} — ${pkg.model === "monthly" ? "Monthly content" : "One-off project"}`,
-    description: pkg.idealFor,
+    name: `${pkg.name} (${pkg.model === "monthly" ? "Monthly content" : "One-off project"})`,
+    description: `${pkg.format} ${pkg.idealFor}`,
     priceCurrency: "GBP",
     price: pkg.priceValue,
     priceSpecification: {
@@ -33,7 +32,14 @@ function PricingJsonLd() {
       priceCurrency: "GBP",
       price: pkg.priceValue,
       ...(pkg.model === "monthly"
-        ? { unitText: "MONTH", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } }
+        ? {
+            unitText: "MONTH",
+            referenceQuantity: {
+              "@type": "QuantitativeValue",
+              value: 1,
+              unitCode: "MON",
+            },
+          }
         : {}),
     },
     availability: "https://schema.org/InStock",
@@ -56,19 +62,11 @@ function PricingJsonLd() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Photography and videography packages",
-      itemListElement: [
-        ...allPackages.map((pkg, index) => ({
-          "@type": "OfferCatalog",
-          name: pkg.name,
-          position: index + 1,
-        })),
-        ...pricingAddOns.map((item, index) => ({
-          "@type": "Offer",
-          name: item.name,
-          position: allPackages.length + index + 1,
-          description: item.priceLabel,
-        })),
-      ],
+      itemListElement: allPackages.map((pkg, index) => ({
+        "@type": "OfferCatalog",
+        name: pkg.name,
+        position: index + 1,
+      })),
     },
   };
 
@@ -85,7 +83,6 @@ export default function PricingPage() {
     <main>
       <PricingJsonLd />
       <PricingExperience />
-      <PricingAddOns />
       <PricingCustomCTA />
       <PricingFAQ />
     </main>

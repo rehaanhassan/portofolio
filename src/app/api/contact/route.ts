@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   // Honeypot filled → pretend success
   if (parsed.data.website) {
     return NextResponse.json({
-      message: "Thanks — your enquiry is on its way.",
+      message: "Thanks, your enquiry is on its way.",
     });
   }
 
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       message:
-        "Thanks — your enquiry was validated. Connect RESEND_API_KEY to deliver emails in production.",
+        "Thanks, your enquiry was validated. Connect RESEND_API_KEY to deliver emails in production.",
     });
   }
 
@@ -105,7 +105,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({
-      message: "Thanks — your enquiry is on its way. I’ll be in touch soon.",
+      message: "Thanks, your enquiry is on its way. I’ll be in touch soon.",
     });
   } catch (error) {
     console.error("[contact] Unexpected error", error);

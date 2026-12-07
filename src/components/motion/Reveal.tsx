@@ -19,10 +19,6 @@ export function Reveal({
 }: RevealProps) {
   const reduceMotion = useReducedMotion();
 
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={cn(className)}
@@ -30,7 +26,11 @@ export function Reveal({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.18, margin: "0px 0px -8% 0px" }}
-      transition={{ delay, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+      transition={
+        reduceMotion
+          ? { duration: 0, delay: 0 }
+          : { delay, duration: 0.85, ease: [0.16, 1, 0.3, 1] }
+      }
     >
       {children}
     </motion.div>

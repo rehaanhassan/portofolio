@@ -64,7 +64,7 @@ export function Services() {
               </h2>
             </div>
             <p className="max-w-xs text-sm text-muted md:text-right">
-              Four focused offerings — chosen for storytelling, not package
+              Four focused offerings, chosen for storytelling, not package
               fluff.
             </p>
           </div>
@@ -157,8 +157,8 @@ export function Services() {
         <Reveal delay={0.1}>
           <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center md:mt-12">
             <p className="max-w-md text-sm leading-relaxed text-muted md:text-base">
-              Clear packages for one-off projects and monthly content — starting
-              from £70.
+              Clear packages for one-off projects and monthly content, starting
+              from £150.
             </p>
             <Link
               href="/#pricing"

@@ -196,7 +196,9 @@ function ContactForm() {
       setValues({ ...baseValues, service: "Photography" });
       setServiceTouched(false);
       setErrors({});
-      setServerMessage(data.message ?? "Thanks — your enquiry is on its way.");
+      setServerMessage(
+        data.message ?? "Thanks, your enquiry is on its way.",
+      );
     } catch {
       setStatus("error");
       setServerMessage("Unable to send right now. Please email directly.");
@@ -219,8 +221,8 @@ function ContactForm() {
               </h2>
               <p className="mt-6 max-w-md text-base leading-relaxed text-muted md:text-lg">
                 Tell me about the date, the place and the feeling you want to
-                hold onto. I&apos;ll respond with availability and next steps —
-                submitting this form does not confirm a booking.
+                hold onto. I&apos;ll respond with availability and next steps.
+                Submitting this form does not confirm a booking.
               </p>
 
               {selectedSummary ? (

@@ -1,5 +1,5 @@
-import { Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { PackageFeatures } from "@/components/pricing/PackageFeatures";
 import {
   buildEnquiryHref,
   type PricingPackage,
@@ -17,13 +17,20 @@ export function PricingCard({ pkg, featured }: PricingCardProps) {
     model: pkg.model,
   });
 
+  const amountLabel = pkg.pricePrefix
+    ? pkg.priceLabel.replace(new RegExp(`^${pkg.pricePrefix}\\s*`), "")
+    : pkg.priceSuffix
+      ? pkg.priceLabel.replace(new RegExp(`${pkg.priceSuffix}$`), "")
+      : pkg.priceLabel;
+
   return (
     <article
       className={cn(
-        "relative flex h-full flex-col rounded-[1.35rem] p-6 md:p-7",
+        "group relative flex h-full flex-col rounded-[1.35rem] p-6 transition-[transform,box-shadow] duration-300 md:p-7",
+        "motion-safe:hover:-translate-y-1",
         featured
-          ? "bg-navy text-white shadow-[0_30px_80px_rgba(11,29,81,0.28)] ring-1 ring-navy"
-          : "bg-white text-navy ring-1 ring-line",
+          ? "bg-navy text-white shadow-[0_30px_80px_rgba(11,29,81,0.28)] ring-2 ring-primary/70 motion-safe:hover:shadow-[0_36px_90px_rgba(11,29,81,0.36)]"
+          : "bg-white text-navy ring-1 ring-line motion-safe:hover:shadow-[0_22px_50px_rgba(11,29,81,0.1)] motion-safe:hover:ring-navy/20",
       )}
     >
       {featured ? (
@@ -32,7 +39,7 @@ export function PricingCard({ pkg, featured }: PricingCardProps) {
         </p>
       ) : null}
 
-      <div className="pr-24">
+      <div className={cn(featured && "pr-24")}>
         <p
           className={cn(
             "eyebrow",
@@ -41,41 +48,61 @@ export function PricingCard({ pkg, featured }: PricingCardProps) {
         >
           {pkg.name}
         </p>
-        <p className="font-display mt-4 text-[clamp(2.4rem,4vw,3.2rem)] leading-none font-extrabold tracking-[-0.05em]">
-          {pkg.priceLabel}
+
+        <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          {pkg.pricePrefix ? (
+            <span
+              className={cn(
+                "text-sm font-semibold tracking-[-0.01em]",
+                featured ? "text-white/65" : "text-muted",
+              )}
+            >
+              {pkg.pricePrefix}
+            </span>
+          ) : null}
+          <p className="font-display text-[clamp(2.4rem,4vw,3.2rem)] leading-none font-extrabold tracking-[-0.05em]">
+            {amountLabel}
+          </p>
+          {pkg.priceSuffix ? (
+            <span
+              className={cn(
+                "text-sm font-semibold tracking-[-0.01em]",
+                featured ? "text-white/65" : "text-muted",
+              )}
+            >
+              {pkg.priceSuffix}
+            </span>
+          ) : null}
+        </div>
+
+        <p
+          className={cn(
+            "mt-4 text-sm font-medium leading-relaxed md:text-[0.95rem]",
+            featured ? "text-white/90" : "text-navy",
+          )}
+        >
+          {pkg.format}
         </p>
         <p
           className={cn(
-            "mt-4 text-sm leading-relaxed md:text-[0.95rem]",
-            featured ? "text-white/70" : "text-muted",
+            "mt-2 text-sm leading-relaxed md:text-[0.95rem]",
+            featured ? "text-white/65" : "text-muted",
           )}
         >
           {pkg.idealFor}
         </p>
       </div>
 
-      <ul className="mt-7 flex-1 space-y-3">
-        {pkg.features.map((feature) => (
-          <li key={feature} className="flex items-start gap-3 text-sm md:text-[0.95rem]">
-            <span
-              className={cn(
-                "mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
-                featured ? "bg-white/12 text-white" : "bg-soft text-primary",
-              )}
-            >
-              <Check size={13} strokeWidth={2.5} aria-hidden />
-            </span>
-            <span className={featured ? "text-white/85" : "text-navy/80"}>
-              {feature}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <PackageFeatures
+        features={pkg.features}
+        featured={featured}
+        className="mt-7"
+      />
 
       <Button
         href={href}
         variant={featured ? "light" : "ink"}
-        className="mt-8 w-full"
+        className="mt-8 w-full transition-transform duration-300 motion-safe:group-hover:translate-y-[-1px]"
       >
         {pkg.ctaLabel}
       </Button>

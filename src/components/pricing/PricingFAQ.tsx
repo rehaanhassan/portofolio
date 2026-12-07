@@ -75,9 +75,7 @@ export function PricingFAQ() {
                           role="region"
                           aria-labelledby={buttonId}
                           initial={
-                            reduceMotion
-                              ? false
-                              : { height: 0, opacity: 0 }
+                            reduceMotion ? false : { height: 0, opacity: 0 }
                           }
                           animate={{ height: "auto", opacity: 1 }}
                           exit={
