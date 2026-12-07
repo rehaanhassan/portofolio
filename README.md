@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rehaan — Photography & Videography Portfolio
 
-## Getting Started
+Premium portfolio site for an independent UK photographer and videographer.
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- Motion (React)
+- Lucide React
+- Resend (contact form)
+- pnpm
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL for SEO / OG |
+| `RESEND_API_KEY` | Server-only Resend API key |
+| `CONTACT_TO_EMAIL` | Inbox for enquiries |
+| `CONTACT_FROM_EMAIL` | Verified Resend from address |
 
-## Learn More
+Without `RESEND_API_KEY`, the contact API still validates payloads and returns success while logging the enquiry server-side — useful for local development.
 
-To learn more about Next.js, take a look at the following resources:
+## Replacing mock media
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All temporary assets live under:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `public/images/` — hero, portfolio, about, services, showreel poster, cinematic, OG
+- `public/videos/showreel/showreel.mp4` — homepage showreel
+- `public/videos/portfolio/` — optional muted hover previews
 
-## Deploy on Vercel
+Mock SVGs are clearly labelled. Swap filenames referenced in `src/data/portfolio.ts` and section components when original media is ready.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm dev
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm build
+pnpm start
+```
